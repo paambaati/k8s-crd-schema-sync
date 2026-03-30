@@ -69,6 +69,7 @@ test(
       });
     } finally {
       Bun.spawnSync(['k3d', 'cluster', 'delete', clusterName]);
+      await Bun.file(kubeconfigPath).delete();
     }
   },
   { timeout: 10 * 60 * 1000 }
